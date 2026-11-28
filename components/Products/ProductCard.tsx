@@ -1,8 +1,8 @@
 import React from "react";
 import { Product } from "@/types/general-types";
 import Image from "next/image";
-import IconButton from "@mui/material/IconButton";
-import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import { Typography } from "@mui/material";
+import CustomButtom from "../CustomButtom";
 
 interface ProductProps {
   product: Product;
@@ -20,17 +20,10 @@ function ProductCard({ product }: ProductProps) {
         className="mx-auto"
         style={{ width: 150, objectFit: "cover"}}
       />
-      <h3>{title}</h3>
-      <p>Price: ${price}</p>
+      <Typography component="h3">{title}</Typography>
+      <Typography>${price}</Typography>
+      <CustomButtom/>
       
-      <button className="w-[90%] mt-5 mb-3 p-1.5 rounded-lg border border-gray-700 text-blue-600
-                   inline-flex items-center justify-center gap-1
-                   whitespace-nowrap text-sm md:text-base">
-        <IconButton>
-        <ShoppingCartIcon sx={{ color: "blue" }}
-          fontSize="small" />
-      </IconButton>
-      Add to Cart </button>
     </div>
   );
 }

@@ -1,20 +1,21 @@
 import React from "react";
-import IconButton from "@mui/material/IconButton";
+import {Button} from "@mui/material";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import { useCartStore } from "@/store/useCartStore";
 
-function CustomButtom() {
+function CustomButtom({product}) {
+  const {cart, addToCart} = useCartStore((state)=>state)
+  console.log("cart", cart)
   return (
     <div>
-      <button
-        className="w-[90%] mt-5 mb-3 p-1.5 rounded-lg border border-gray-700 text-blue-600
-                       inline-flex items-center justify-center gap-1
-                       whitespace-nowrap text-sm md:text-base"
+      <Button
+        sx={{mt: 2, mb: 3}}
+        variant="outlined"
+        startIcon = {<ShoppingCartIcon/>}
+        onClick={()=>addToCart(product,1)}     
       >
-        <IconButton>
-          <ShoppingCartIcon sx={{ color: "blue" }} fontSize="small" />
-        </IconButton>
-        Add to Cart{" "}
-      </button>
+        ADD TO CART
+      </Button>
     </div>
   );
 }

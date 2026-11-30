@@ -11,7 +11,7 @@ interface ProductProps {
 function ProductCard({ product }: ProductProps) {
   const { id, title, price, thumbnail, category } = product;
   return (
-    <div className="w-full shadow-xs border-gray-100 border-2 rounded-md">
+    <div className="w-full shadow-md border-gray-100 border-2 rounded-md h-full">
       <Image
         src={thumbnail}
         alt={title}
@@ -22,7 +22,7 @@ function ProductCard({ product }: ProductProps) {
       />
       <Typography component="h3">{title}</Typography>
       <Typography>${price}</Typography>
-      <CustomButtom/>
+      <CustomButtom product={product}/>
       
     </div>
   );

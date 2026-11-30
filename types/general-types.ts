@@ -5,3 +5,7 @@ export interface Product {
     thumbnail: string;
     category: string;
 }
+
+export interface CartTtem extends Product{
+    quantity: number;
+}

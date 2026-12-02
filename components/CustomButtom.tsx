@@ -3,16 +3,14 @@ import {Button} from "@mui/material";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import { useCartStore } from "@/store/useCartStore";
 
-function CustomButtom({product}) {
-  const {cart, addToCart} = useCartStore((state)=>state)
-  console.log("cart", cart)
+function CustomButtom({onClick}: {onClick: () => void}) {
   return (
     <div>
       <Button
         sx={{mt: 2, mb: 3}}
         variant="outlined"
         startIcon = {<ShoppingCartIcon/>}
-        onClick={()=>addToCart(product,1)}     
+        onClick={onClick}     
       >
         ADD TO CART
       </Button>

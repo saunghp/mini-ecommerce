@@ -3,15 +3,18 @@ import { Product } from "@/types/general-types";
 import Image from "next/image";
 import { Typography } from "@mui/material";
 import CustomButtom from "../CustomButtom";
+import { useCartStore } from "@/store/useCartStore";
 
 interface ProductProps {
   product: Product;
 }
 
 function ProductCard({ product }: ProductProps) {
+  const {cart, addToCart} = useCartStore((state)=>state)
+  console.log("cart", cart)
   const { id, title, price, thumbnail, category } = product;
   return (
-    <div className="w-full shadow-md border-gray-100 border-2 rounded-md h-full">
+    <div className="w-full h-full">
       <Image
         src={thumbnail}
         alt={title}
@@ -22,7 +25,7 @@ function ProductCard({ product }: ProductProps) {
       />
       <Typography component="h3">{title}</Typography>
       <Typography>${price}</Typography>
-      <CustomButtom product={product}/>
+      <CustomButtom onClick={() => addToCart(product, 1)} />
       
     </div>
   );

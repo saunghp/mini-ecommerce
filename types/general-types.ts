@@ -6,6 +6,6 @@ export interface Product {
     category: string;
 }
 
-export interface CartTtem extends Product{
+export interface CartItem extends Product{
     quantity: number;
 }

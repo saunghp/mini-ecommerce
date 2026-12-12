@@ -32,3 +32,25 @@ export interface Order {
     shippingFee: number;
     total: number;
 }
+
+
+export interface Review {
+    rating: number;
+    comment: string;
+    date: string;
+    reviewerName: string;
+}
+
+// Full product info from /products/:id (the list only needs the basic Product fields)
+export interface ProductDetails extends Product {
+    description: string;
+    brand?: string;
+    rating: number;
+    stock: number;
+    availabilityStatus: string;
+    images: string[];
+    shippingInformation: string;
+    warrantyInformation: string;
+    returnPolicy: string;
+    reviews: Review[];
+}

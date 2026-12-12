@@ -1,6 +1,8 @@
 import React from "react";
+import Link from "next/link";
 import Image from "next/image";
-import { Box, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { Product } from "@/types/general-types";
 import CustomButtom from "../CustomButtom";
 import { useCartStore } from "@/store/useCartStore";
@@ -13,7 +15,8 @@ interface ProductProps {
 function ProductCard({ product }: ProductProps) {
   const addToCart = useCartStore((state) => state.addToCart)
   const openCart = useCartStore((state) => state.openCart)
-  const { title, price, thumbnail, category } = product;
+  const { id, title, price, thumbnail, category } = product;
+  const detailHref = `/products/${id}`;
 
   return (
     <Box
@@ -29,9 +32,13 @@ function ProductCard({ product }: ProductProps) {
         "&:hover": { boxShadow: "0 8px 24px rgba(31,26,23,0.06)" },
       }}
     >
-      {/* Image on a beige square */}
+      {/* Image on a beige square (click to open the product page) */}
       <Box
+        component={Link}
+        href={detailHref}
+        aria-label={`View details for ${title}`}
         sx={{
+          display: "block",
           position: "relative",
           aspectRatio: "1 / 1",
           bgcolor: colors.imageBg,
@@ -55,9 +62,29 @@ function ProductCard({ product }: ProductProps) {
         >
           {category}
         </Typography>
-        <Typography component="h3" sx={{ fontSize: "1.125rem", mt: 0.5, lineHeight: 1.4 }}>
+        <Typography
+          component={Link}
+          href={detailHref}
+          sx={{ fontSize: "1.125rem", mt: 0.5, lineHeight: 1.4, "&:hover": { textDecoration: "underline" } }}
+        >
           {title}
         </Typography>
+        <Button
+          component={Link}
+          href={detailHref}
+          endIcon={<ArrowForwardIcon sx={{ fontSize: "1rem !important" }} />}
+          sx={{
+            alignSelf: "flex-start",
+            mt: 1,
+            px: 0,
+            fontSize: "0.9rem",
+            fontWeight: 500,
+            color: colors.muted,
+            "&:hover": { bgcolor: "transparent", color: colors.ink },
+          }}
+        >
+          View details
+        </Button>
 
         {/* Price + button stay at the bottom of the card */}
         <Box

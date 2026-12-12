@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AppRouterCacheProvider>
           <Providers>
             <Navbar />
-            <div style={{ marginTop: "2rem" }}>{children}</div>
+            <main>{children}</main>
             <CartDrawer />
           </Providers>
         </AppRouterCacheProvider>

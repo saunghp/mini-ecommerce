@@ -23,7 +23,7 @@ import { Container } from '@mui/material'
 
 function page() {
   return (
-    <Container maxWidth="lg">
+    <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
       <Categories />
       <Products />
     </Container>

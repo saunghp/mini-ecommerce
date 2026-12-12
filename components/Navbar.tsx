@@ -1,115 +1,111 @@
-"use client"
-import * as React from 'react';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import CssBaseline from '@mui/material/CssBaseline';
-import Divider from '@mui/material/Divider';
-import Drawer from '@mui/material/Drawer';
-import IconButton from '@mui/material/IconButton';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemText from '@mui/material/ListItemText';
-import MenuIcon from '@mui/icons-material/Menu';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-import CustomBadge from './CustomBadge';
+"use client";
+import * as React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  AppBar,
+  Box,
+  Button,
+  Container,
+  Drawer,
+  IconButton,
+  List,
+  ListItemButton,
+  ListItemText,
+  Toolbar,
+  Typography,
+} from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
+import CustomBadge from "./CustomBadge";
+import { colors } from "@/theme/theme";
 
-interface Props {
-  /**
-   * Injected by the documentation to work in an iframe.
-   * You won't need it on your project.
-   */
-  window?: () => Window;
-}
+const navItems = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
 
-const drawerWidth = 240;
-const navItems = ['Home', 'About', 'Contact'];
-
-export default function Navbar(props: Props) {
-  const { window } = props;
+export default function Navbar() {
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
-  const handleDrawerToggle = () => {
-    setMobileOpen((prevState) => !prevState);
-  };
-
-  const drawer = (
-    <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
-      <Typography variant="h6" sx={{ my: 2 }}>
-        Saung
-      </Typography>
-      <Divider />
-      <List>
-        {navItems.map((item) => (
-          <ListItem key={item} disablePadding>
-            <ListItemButton sx={{ textAlign: 'center' }}>
-              <ListItemText primary={item} />
-            </ListItemButton>
-          </ListItem>
-          
-        ))}
-      </List>
-    </Box>
-  );
-
-  const container = window !== undefined ? () => window().document.body : undefined;
-
   return (
-    <Box sx={{ display: 'flex' }}>
-      <CssBaseline />
-      <AppBar component="nav">
-        <Toolbar>
+    <AppBar
+      position="sticky"
+      elevation={0}
+      sx={{
+        bgcolor: colors.background,
+        color: colors.ink,
+        borderBottom: `1px solid ${colors.border}`,
+      }}
+    >
+      <Container maxWidth="lg">
+        <Toolbar disableGutters sx={{ minHeight: { xs: 64, md: 76 } }}>
+          {/* Hamburger (mobile only) */}
           <IconButton
-            color="inherit"
-            aria-label="open drawer"
+            aria-label="open menu"
             edge="start"
-            onClick={handleDrawerToggle}
-            sx={{ mr: 2, display: { sm: 'none' } }}
+            onClick={() => setMobileOpen(true)}
+            sx={{ mr: 1, display: { sm: "none" }, color: colors.ink }}
           >
             <MenuIcon />
           </IconButton>
+
+          {/* Logo */}
           <Typography
-            variant="h6"
-            component="div"
-            sx={{ flexGrow: 1, display: { xs: 'none', sm: 'block' } }}
+            component={Link}
+            href="/"
+            sx={{ fontSize: "1.5rem", fontWeight: 700, letterSpacing: "-0.02em", flexGrow: 1 }}
           >
             Saung
           </Typography>
-          <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
+
+          {/* Links (desktop only) */}
+          <Box sx={{ display: { xs: "none", sm: "flex" }, gap: 1, mr: 2 }}>
             {navItems.map((item) => (
-              <Button key={item} sx={{ color: '#fff' }}>
-                {item}
+              <Button
+                key={item.href}
+                component={Link}
+                href={item.href}
+                sx={{
+                  color: pathname === item.href ? colors.ink : colors.muted,
+                  fontWeight: pathname === item.href ? 600 : 400,
+                  px: 1.5,
+                  "&:hover": { bgcolor: "transparent", color: colors.ink },
+                }}
+              >
+                {item.label}
               </Button>
             ))}
           </Box>
-          <Box sx={{ml: "auto"}}>
-            <CustomBadge />
-          </Box>
+
+          {/* Cart button: dark when you're on the cart page */}
+          <CustomBadge active={pathname === "/cart"} />
         </Toolbar>
-      </AppBar>
-      <nav>
-        <Drawer
-          container={container}
-          variant="temporary"
-          open={mobileOpen}
-          onClose={handleDrawerToggle}
-          ModalProps={{
-            keepMounted: true, // Better open performance on mobile.
-          }}
-          sx={{
-            display: { xs: 'block', sm: 'none' },
-            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth },
-          }}
-        >
-          {drawer}
-        </Drawer>
-      </nav>
-      
-      <Box component="main" sx={{ p: 3 }}>
-        
-      </Box>
-    </Box>
+      </Container>
+
+      {/* Mobile menu */}
+      <Drawer
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        sx={{ display: { sm: "none" }, "& .MuiDrawer-paper": { width: 260, bgcolor: colors.background } }}
+      >
+        <Typography sx={{ fontSize: "1.5rem", fontWeight: 700, p: 3 }}>Saung</Typography>
+        <List>
+          {navItems.map((item) => (
+            <ListItemButton
+              key={item.href}
+              component={Link}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
+              selected={pathname === item.href}
+              sx={{ px: 3 }}
+            >
+              <ListItemText primary={item.label} />
+            </ListItemButton>
+          ))}
+        </List>
+      </Drawer>
+    </AppBar>
   );
 }

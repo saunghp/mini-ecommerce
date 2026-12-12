@@ -1,20 +1,12 @@
 import React from "react";
-import {Button} from "@mui/material";
-import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
-import { useCartStore } from "@/store/useCartStore";
+import { Button } from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
 
-function CustomButtom({onClick}: {onClick: () => void}) {
+function CustomButtom({ onClick }: { onClick: () => void }) {
   return (
-    <div>
-      <Button
-        sx={{mt: 2, mb: 3}}
-        variant="outlined"
-        startIcon = {<ShoppingCartIcon/>}
-        onClick={onClick}     
-      >
-        ADD TO CART
-      </Button>
-    </div>
+    <Button variant="contained" startIcon={<AddIcon />} onClick={onClick} sx={{ py: 1, px: 2.5, whiteSpace: "nowrap" }}>
+      Add to cart
+    </Button>
   );
 }
 

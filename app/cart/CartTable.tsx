@@ -1,102 +1,72 @@
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import Paper from '@mui/material/Paper';
 import Image from 'next/image';
 import { Box, Typography } from '@mui/material';
 import DeleteCartItemButton from '@/components/DeleteCartItemButton';
 import { useCartStore } from '@/store/useCartStore';
 import QuantityButton from './QuantityButton';
+import { colors } from '@/theme/theme';
 
-const headSx = {
-  fontSize: '0.75rem',
-  fontWeight: 600,
-  textTransform: 'uppercase',
-  letterSpacing: '0.05em',
-  color: 'text.secondary',
-  bgcolor: 'grey.50',
-  py: 1.5,
-} as const;
-
+// List of cart items, one card each.
+// Desktop: image | info | stepper | total | trash   (one row)
+// Mobile:  image | info                              (row 1)
+//          stepper ......... total  trash            (row 2)
 export default function CartTable() {
   const cart = useCartStore((state) => state.cart);
 
   return (
-    <TableContainer
-      component={Paper}
-      variant="outlined"
-      sx={{ flex: 1, minWidth: 0, borderRadius: 2 }}
-    >
-      <Table sx={{ minWidth: 650 }} aria-label="cart items">
-        <TableHead>
-          <TableRow>
-            <TableCell sx={headSx}>Product</TableCell>
-            <TableCell align="right" sx={headSx}>Price</TableCell>
-            <TableCell align="center" sx={headSx}>Quantity</TableCell>
-            <TableCell align="right" sx={headSx}>Total</TableCell>
-            <TableCell sx={{ ...headSx, width: 56 }} />
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {cart.map((item) => (
-            <TableRow
-              key={item.id}
-              hover
-              sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-            >
-              <TableCell component="th" scope="row">
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                  <Box
-                    sx={{
-                      width: 72,
-                      height: 72,
-                      flexShrink: 0,
-                      borderRadius: 1.5,
-                      bgcolor: 'grey.100',
-                      overflow: 'hidden',
-                    }}
-                  >
-                    <Image
-                      src={item.thumbnail}
-                      alt={item.title}
-                      width={72}
-                      height={72}
-                      style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                    />
-                  </Box>
-                  <Box>
-                    <Typography sx={{ fontWeight: 500 }}>{item.title}</Typography>
-                    <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ textTransform: 'capitalize' }}
-                    >
-                      {item.category}
-                    </Typography>
-                  </Box>
-                </Box>
-              </TableCell>
-              <TableCell align="right" sx={{ color: 'text.secondary' }}>
-                ${item.price.toFixed(2)}
-              </TableCell>
-              <TableCell align="center">
-                <Box sx={{ display: 'inline-flex' }}>
-                  <QuantityButton id={item.id} quantity={item.quantity} />
-                </Box>
-              </TableCell>
-              <TableCell align="right" sx={{ fontWeight: 600 }}>
-                ${(item.price * item.quantity).toFixed(2)}
-              </TableCell>
-              <TableCell align="center">
-                <DeleteCartItemButton id={item.id} title={item.title} size="small" />
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
+    <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
+      {cart.map((item) => (
+        <Box
+          key={item.id}
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '96px 1fr', md: '120px 1fr auto 110px auto' },
+            alignItems: 'center',
+            columnGap: { xs: 2, md: 3 },
+            rowGap: 2,
+            p: { xs: 1.5, md: 2 },
+            bgcolor: colors.paper,
+            border: `1px solid ${colors.border}`,
+            borderRadius: '20px',
+          }}
+        >
+          <Box
+            sx={{
+              position: 'relative',
+              aspectRatio: '1 / 1',
+              bgcolor: colors.imageBg,
+              borderRadius: '14px',
+              overflow: 'hidden',
+            }}
+          >
+            <Image src={item.thumbnail} alt={item.title} fill sizes="120px" style={{ objectFit: 'contain', padding: '12%' }} />
+          </Box>
+
+          <Box sx={{ minWidth: 0 }}>
+            <Typography sx={{ fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: colors.muted }}>
+              {item.category}
+            </Typography>
+            <Typography sx={{ fontSize: '1.125rem', my: 0.5 }}>{item.title}</Typography>
+            <Typography sx={{ color: colors.muted }}>${item.price} each</Typography>
+          </Box>
+
+          {/* On desktop these 3 become their own grid columns ("contents");
+              on mobile they form a row across the whole card. */}
+          <Box
+            sx={{
+              gridColumn: { xs: '1 / -1', md: 'auto' },
+              display: { xs: 'flex', md: 'contents' },
+              alignItems: 'center',
+              gap: 2,
+            }}
+          >
+            <QuantityButton id={item.id} quantity={item.quantity} />
+            <Typography sx={{ ml: { xs: 'auto', md: 0 }, textAlign: 'right', fontSize: '1.25rem', fontWeight: 700 }}>
+              ${(item.price * item.quantity).toFixed(2)}
+            </Typography>
+            <DeleteCartItemButton id={item.id} title={item.title} />
+          </Box>
+        </Box>
+      ))}
+    </Box>
   );
 }

@@ -1,23 +1,37 @@
 "use client"
-import { useProductsByCategory } from '@/hooks/useProductsByCategory'
 import React from 'react'
+import { Box, Skeleton, Typography } from '@mui/material';
+import { useProductsByCategory } from '@/hooks/useProductsByCategory'
 import ProductCard from './ProductCard';
 import { Product } from '@/types/general-types';
 
+const gridSx = {
+  display: "grid",
+  gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)", lg: "repeat(4, 1fr)" },
+  gap: 3,
+  mt: 4,
+};
+
 function Products() {
-    const {data: productData, isLoading, isError} = useProductsByCategory();
-    console.log("Product Data:", productData);
+  const { data: productData, isLoading, isError } = useProductsByCategory();
+
+  if (isLoading) {
+    return (
+      <Box sx={gridSx}>
+        {[...Array(4)].map((_, i) => (
+          <Skeleton key={i} variant="rounded" height={380} sx={{ borderRadius: "20px" }} />
+        ))}
+      </Box>
+    );
+  }
+  if (isError) return <Typography color="error" sx={{ mt: 4 }}>Could not load products.</Typography>;
+
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 text-center justify-between gap-3 mt-8">
-      {
-        productData?.products?.map((product: Product, index: number)=>{
-            return <React.Fragment key={index}>
-                <ProductCard  product={product}/>
-            </React.Fragment>
-        })
-            
-      }
-    </div>
+    <Box sx={gridSx}>
+      {productData?.products?.map((product: Product) => (
+        <ProductCard key={product.id} product={product} />
+      ))}
+    </Box>
   )
 }
 

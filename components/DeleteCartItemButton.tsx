@@ -35,7 +35,7 @@ export default function DeleteCartItemButton({ id, title, size = "medium" }: Pro
           aria-label={`Remove ${title}`}
           size={size}
           onClick={() => setOpen(true)}
-          sx={{ color: "text.secondary", "&:hover": { color: "error.main" } }}
+          sx={{ color: "text.secondary", "&:hover": { color: "primary.main" } }}
         >
           <DeleteOutlineIcon fontSize={size} />
         </IconButton>
@@ -49,10 +49,10 @@ export default function DeleteCartItemButton({ id, title, size = "medium" }: Pro
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setOpen(false)} autoFocus>
+          <Button onClick={() => setOpen(false)} variant="outlined" autoFocus>
             Cancel
           </Button>
-          <Button onClick={handleConfirm} color="error" variant="contained">
+          <Button onClick={handleConfirm} variant="contained">
             Remove
           </Button>
         </DialogActions>

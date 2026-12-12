@@ -1,13 +1,14 @@
 import React from "react";
-import Link from "next/link";
 import { Box, Typography, Divider, Button } from "@mui/material";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useCartStore } from "@/store/useCartStore";
+import { colors } from "@/theme/theme";
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1.5 }}>
-      <Typography color="text.secondary">{label}</Typography>
-      <Typography sx={{ fontWeight: 500 }}>{value}</Typography>
+      <Typography sx={{ color: colors.muted }}>{label}</Typography>
+      <Typography>{value}</Typography>
     </Box>
   );
 }
@@ -24,38 +25,28 @@ function OrderSummary() {
   return (
     <Box
       sx={{
-        width: { xs: "100%", md: 320 },
+        width: { xs: "100%", md: 360 },
         flexShrink: 0,
         position: { md: "sticky" },
-        top: 24,
-        p: 3,
-        bgcolor: "background.paper",
-        border: "1px solid",
-        borderColor: "divider",
-        borderRadius: 2,
-        boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
+        top: 100,
+        p: { xs: 3, md: 3.5 },
+        bgcolor: colors.paper,
+        border: `1px solid ${colors.border}`,
+        borderRadius: "20px",
       }}
     >
-      <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
-        Order Summary
+      <Typography sx={{ fontSize: "1.4rem", fontWeight: 600, mb: 3 }}>
+        Order summary
       </Typography>
 
-      <Row label={`Items (${itemCount})`} value={`$${subtotal.toFixed(2)}`} />
-      <Row label="Shipping" value="Free" />
+      <Row label="Items" value={String(itemCount)} />
+      <Row label="Subtotal" value={`$${subtotal.toFixed(2)}`} />
 
-      <Divider sx={{ my: 2 }} />
+      <Divider sx={{ my: 2.5 }} />
 
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "baseline",
-        }}
-      >
-        <Typography variant="h6" sx={{ fontWeight: 600 }}>
-          Total
-        </Typography>
-        <Typography variant="h6" sx={{ fontWeight: 700 }}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+        <Typography sx={{ fontSize: "1.15rem", fontWeight: 600 }}>Total</Typography>
+        <Typography sx={{ fontSize: "2rem", fontWeight: 700, letterSpacing: "-0.02em" }}>
           ${subtotal.toFixed(2)}
         </Typography>
       </Box>
@@ -64,20 +55,10 @@ function OrderSummary() {
         variant="contained"
         size="large"
         fullWidth
-        disableElevation
-        sx={{ mt: 3, py: 1.25 }}
+        endIcon={<ArrowForwardIcon />}
+        sx={{ mt: 3, py: 1.5 }}
       >
         Checkout
-      </Button>
-      <Button
-        component={Link}
-        href="/"
-        variant="outlined"
-        size="large"
-        fullWidth
-        sx={{ mt: 1.5, py: 1.25 }}
-      >
-        Continue Shopping
       </Button>
     </Box>
   );

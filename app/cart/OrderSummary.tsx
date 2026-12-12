@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { Box, Typography, Divider, Button } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useCartStore } from "@/store/useCartStore";
@@ -52,6 +53,8 @@ function OrderSummary() {
       </Box>
 
       <Button
+        component={Link}
+        href="/checkout"
         variant="contained"
         size="large"
         fullWidth

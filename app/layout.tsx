@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Providers from "@/components/Providers";
+import CartDrawer from "@/components/CartDrawer";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 
 const geistSans = Geist({
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Providers>
             <Navbar />
             <div style={{ marginTop: "2rem" }}>{children}</div>
+            <CartDrawer />
           </Providers>
         </AppRouterCacheProvider>
       </body>

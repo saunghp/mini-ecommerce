@@ -10,8 +10,8 @@ interface ProductProps {
 }
 
 function ProductCard({ product }: ProductProps) {
-  const {cart, addToCart} = useCartStore((state)=>state)
-  console.log("cart", cart)
+  const addToCart = useCartStore((state) => state.addToCart)
+  const openCart = useCartStore((state) => state.openCart)
   const { id, title, price, thumbnail, category } = product;
   return (
     <div className="w-full h-full">
@@ -25,7 +25,12 @@ function ProductCard({ product }: ProductProps) {
       />
       <Typography component="h3">{title}</Typography>
       <Typography>${price}</Typography>
-      <CustomButtom onClick={() => addToCart(product, 1)} />
+      <CustomButtom
+        onClick={() => {
+          addToCart(product, 1)
+          openCart()
+        }}
+      />
       
     </div>
   );

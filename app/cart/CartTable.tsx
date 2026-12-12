@@ -6,9 +6,8 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import Image from 'next/image';
-import { Box, Typography, Tooltip } from '@mui/material';
-import IconButton from '@mui/material/IconButton';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
+import { Box, Typography } from '@mui/material';
+import DeleteCartItemButton from '@/components/DeleteCartItemButton';
 import { useCartStore } from '@/store/useCartStore';
 import QuantityButton from './QuantityButton';
 
@@ -24,7 +23,6 @@ const headSx = {
 
 export default function CartTable() {
   const cart = useCartStore((state) => state.cart);
-  const removeFromCart = useCartStore((state) => state.removeFromCart);
 
   return (
     <TableContainer
@@ -93,16 +91,7 @@ export default function CartTable() {
                 ${(item.price * item.quantity).toFixed(2)}
               </TableCell>
               <TableCell align="center">
-                <Tooltip title="Remove">
-                  <IconButton
-                    aria-label={`Remove ${item.title}`}
-                    size="small"
-                    onClick={() => removeFromCart(item.id)}
-                    sx={{ color: 'text.secondary', '&:hover': { color: 'error.main' } }}
-                  >
-                    <DeleteOutlineIcon fontSize="small" />
-                  </IconButton>
-                </Tooltip>
+                <DeleteCartItemButton id={item.id} title={item.title} size="small" />
               </TableCell>
             </TableRow>
           ))}

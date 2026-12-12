@@ -7,12 +7,18 @@ interface CartState {
   addToCart: (product: Product, quantity: number) => void;
   updateQuantity: (id: number, quantity: number) => void;
   removeFromCart: (id: number) => void;
+  isCartOpen: boolean;
+  openCart: () => void;
+  closeCart: () => void;
 }
 
 export const useCartStore = create<CartState>()(
   persist(
     (set) => ({
       cart: [],
+      isCartOpen: false,
+      openCart: () => set({ isCartOpen: true }),
+      closeCart: () => set({ isCartOpen: false }),
       addToCart: (product, quantity) => {
         set((state) => {
           const existingItem = state.cart.find(
@@ -49,6 +55,10 @@ export const useCartStore = create<CartState>()(
         }));
       },
     }),
-    { name: "cart" },
+    {
+      name: "cart",
+      // Only save the cart items, not whether the drawer is open
+      partialize: (state) => ({ cart: state.cart }),
+    },
   ),
 );

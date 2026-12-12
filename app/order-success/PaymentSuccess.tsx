@@ -63,8 +63,7 @@ export default function PaymentSuccess({ order }: { order: PaidOrder }) {
           Payment received!
         </Typography>
         <Typography sx={{ color: colors.muted, mt: 1 }}>
-          Your order is confirmed.
-          {order.email && <> We&apos;ll send updates to {order.email}.</>}
+          Your order is confirmed. Thank you for shopping with us!
         </Typography>
       </Box>
 

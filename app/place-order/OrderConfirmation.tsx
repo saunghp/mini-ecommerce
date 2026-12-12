@@ -41,8 +41,7 @@ export default function OrderConfirmation({ order }: { order: Order }) {
           Thank you, {shipping.fullName.split(" ")[0]}!
         </Typography>
         <Typography sx={{ color: colors.muted, mt: 1 }}>
-          Your order <strong style={{ color: colors.ink }}>{order.id}</strong> has been placed. A confirmation was sent to{" "}
-          {shipping.email}.
+          Your order <strong style={{ color: colors.ink }}>{order.id}</strong> has been placed.
         </Typography>
       </Box>
 

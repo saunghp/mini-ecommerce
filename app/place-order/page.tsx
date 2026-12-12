@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Box, Button, CircularProgress, Typography } from "@mui/material";
+import { Alert, Box, Button, CircularProgress, Typography } from "@mui/material";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { useCartStore } from "@/store/useCartStore";
 import { useCheckoutStore } from "@/store/useCheckoutStore";
@@ -39,10 +39,37 @@ function PlaceOrder() {
 
   const [placing, setPlacing] = useState(false);
   const [placedOrder, setPlacedOrder] = useState<Order | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  // Card: ask our server to create a Stripe Checkout Session, then go to Stripe's page.
+  // The cart is cleared later on /order-success, once the payment is confirmed.
+  const payWithStripe = async () => {
+    if (!shipping) return;
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: cart.map(({ id, quantity }) => ({ id, quantity })), // ids only, never prices
+          email: shipping.email,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.url) throw new Error(data.error ?? "Could not start the payment.");
+      window.location.href = data.url;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not start the payment.");
+      setPlacing(false);
+    }
+  };
 
   const handlePlaceOrder = async () => {
     if (!shipping) return;
+    setError(null);
     setPlacing(true);
+
+    if (paymentMethod === "card") return payWithStripe();
+
     // Pretend we're talking to a server
     await new Promise((resolve) => setTimeout(resolve, 800));
 
@@ -111,8 +138,15 @@ function PlaceOrder() {
             startIcon={placing ? <CircularProgress size={18} color="inherit" /> : <LockOutlinedIcon />}
             sx={{ mt: 3, py: 1.5 }}
           >
-            {placing ? "Placing order…" : "Place order"}
+            {placing
+              ? paymentMethod === "card" ? "Redirecting to Stripe…" : "Placing order…"
+              : paymentMethod === "card" ? "Pay with card" : "Place order"}
           </Button>
+          {error && (
+            <Alert severity="error" sx={{ mt: 2 }}>
+              {error}
+            </Alert>
+          )}
           <Typography sx={{ mt: 1.5, fontSize: "0.85rem", color: colors.muted, textAlign: "center" }}>
             By placing your order you agree to our terms.
           </Typography>

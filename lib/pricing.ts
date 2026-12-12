@@ -6,7 +6,7 @@ export const SHIPPING_FEE = 5;
 
 export const PAYMENT_METHODS: Record<PaymentMethod, { label: string; description: string }> = {
   cod: { label: "Cash on delivery", description: "Pay with cash when your order arrives." },
-  bank: { label: "Bank transfer", description: "We'll email you our bank details after you place the order." },
+  card: { label: "Card (Stripe)", description: "Pay securely by card on Stripe's checkout page." },
 };
 
 export function getCartTotals(cart: CartItem[]) {

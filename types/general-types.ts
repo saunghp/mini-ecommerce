@@ -20,7 +20,7 @@ export interface ShippingInfo {
     country: string;
 }
 
-export type PaymentMethod = "cod" | "bank";
+export type PaymentMethod = "cod" | "card";
 
 export interface Order {
     id: string;

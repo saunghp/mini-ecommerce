@@ -19,6 +19,17 @@ export const useCheckoutStore = create<CheckoutState>()(
       saveCheckout: (shipping, paymentMethod) => set({ shipping, paymentMethod }),
       addOrder: (order) => set((state) => ({ orders: [order, ...state.orders] })),
     }),
-    { name: "checkout" },
+    {
+      name: "checkout",
+      // v1: "Bank transfer" was removed. Anyone who had it saved falls back to cash on delivery.
+      version: 1,
+      migrate: (persisted) => {
+        const state = persisted as Partial<CheckoutState>;
+        if (state.paymentMethod !== "cod" && state.paymentMethod !== "card") {
+          state.paymentMethod = "cod";
+        }
+        return state as CheckoutState;
+      },
+    },
   ),
 );

@@ -98,7 +98,7 @@ export default function CartDrawer() {
 
                 <Box sx={{ minWidth: 0 }}>
                   <Typography noWrap sx={{ fontSize: "1.05rem" }}>{item.title}</Typography>
-                  <Typography sx={{ color: colors.muted, mb: 1.5 }}>${item.price} each</Typography>
+                  <Typography sx={{ color: colors.muted, mb: 1.5 }}>${item.price}</Typography>
                   <QuantityButton id={item.id} quantity={item.quantity} />
                 </Box>
 

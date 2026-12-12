@@ -46,7 +46,7 @@ export default function CartTable() {
               {item.category}
             </Typography>
             <Typography sx={{ fontSize: '1.125rem', my: 0.5 }}>{item.title}</Typography>
-            <Typography sx={{ color: colors.muted }}>${item.price} each</Typography>
+            <Typography sx={{ color: colors.muted }}>${item.price} </Typography>
           </Box>
 
           {/* On desktop these 3 become their own grid columns ("contents");

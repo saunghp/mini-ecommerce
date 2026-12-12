@@ -1,11 +1,11 @@
-import React from 'react'
+import type { Metadata } from "next";
+import ContactContent from "./ContactContent";
 
-function Contact() {
-  return (
-    <>
-    Contact me
-    </>
-  )
+export const metadata: Metadata = {
+  title: "Contact | Saung",
+  description: "Questions about an order or a product? Get in touch.",
+};
+
+export default function ContactPage() {
+  return <ContactContent />;
 }
-
-export default Contact

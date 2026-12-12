@@ -1,26 +1,13 @@
-import Image from "next/image";
-import React from "react";
+import type { Metadata } from "next";
+import AboutContent from "./AboutContent";
 
-function About() {
-  return (
-    <div>
-      <Image
-        src="https://images.pexels.com/photos/40146271/pexels-photo-40146271.jpeg"
-        alt="File icon"
-        width={300}
-        height={300}
-        style ={{width:300, objectFit:"cover", marginRight: "3rem"}}
-      />
+// page.tsx stays a Server Component so it can export metadata;
+// the MUI layout lives in a client component.
+export const metadata: Metadata = {
+  title: "About | Saung",
+  description: "Who we are and how we shop for you.",
+};
 
-      <Image
-        src="https://images.pexels.com/photos/40146271/pexels-photo-40146271.jpeg"
-        alt="File icon"
-        width={50}
-        height={50}
-        style ={{width:300, height:300, objectFit:"cover"}}
-      />
-    </div>
-  );
+export default function AboutPage() {
+  return <AboutContent />;
 }
-
-export default About;
